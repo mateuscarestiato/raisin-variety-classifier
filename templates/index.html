@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Classifique uvas-passas Kecimen e Besni com base em sete medidas.">
+    <title>Classificador de uvas-passas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <script src="{{ url_for('static', filename='classificador.js') }}" defer></script>
+</head>
+<body>
+    <main>
+        <header class="introducao">
+            <h1>Classificador de<br class="quebra"> uvas-passas</h1>
+            <p>Identifique a variedade de um grão a partir de sete medidas extraídas de sua imagem.</p>
+        </header>
+
+        <div class="painel">
+            <form id="formulario" action="{{ url_for('predicao') }}" method="post" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">Medidas do grão</h2>
+                <div class="campos">
+                    {% for campo in campos %}
+                    <div class="campo">
+                        <label for="{{ campo.nome }}">{{ campo.rotulo }}</label>
+                        <div class="entrada">
+                            <input id="{{ campo.nome }}" name="{{ campo.nome }}"
+                                type="number" inputmode="{{ 'numeric' if campo.inteiro else 'decimal' }}"
+                                min="{{ 1 if campo.inteiro else 0 }}" max="{{ campo.maximo }}"
+                                step="{{ 1 if campo.inteiro else 'any' }}"
+                                aria-describedby="unidade-{{ campo.nome }}" required>
+                            <span class="unidade" id="unidade-{{ campo.nome }}">{{ campo.unidade }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="acoes">
+                    <button id="classificar" class="primario" type="submit">Classificar</button>
+                    <button id="exemplo" class="secundario" type="button">Preencher exemplo</button>
+                    <button class="texto" type="reset">Limpar</button>
+                </div>
+            </form>
+
+            <section class="resultado" aria-labelledby="titulo-resultado">
+                <h2 id="titulo-resultado">Resultado</h2>
+                <div class="saida" id="saida" role="status" aria-live="polite" aria-atomic="true">
+                    <p id="estado">Aguardando medições</p>
+                    <p id="mensagem">A variedade estimada aparecerá após a classificação.</p>
+                </div>
+                <p class="classes">Variedades disponíveis <strong>Besni e Kecimen</strong></p>
+            </section>
+        </div>
+
+        <footer>Dados de treino <a href="https://archive.ics.uci.edu/dataset/850/raisin">Raisin Dataset · UCI</a></footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+:root {
+    color-scheme: light;
+    --fundo: #f5f2ea;
+    --superficie: #fffcf4;
+    --texto: #202d25;
+    --texto-suave: #49584d;
+    --verde: #244d3b;
+    --verde-escuro: #173629;
+    --borda: #d8dcd0;
+    --erro: #a12c29;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+main { width: min(68rem, calc(100% - 3rem)); margin: 0 auto; }
+
+.introducao { padding: clamp(2rem, 5vw, 4.25rem) 0 1.75rem; }
+
+h1, h2 { font-family: Georgia, serif; font-weight: normal; }
+
+h1 {
+    margin: 0;
+    color: var(--verde-escuro);
+    font-size: clamp(2.5rem, 6.5vw, 4.6rem);
+    line-height: 0.99;
+    letter-spacing: -0.055em;
+}
+
+.introducao p { color: var(--texto-suave); margin: 1rem 0 0; line-height: 1.5; }
+
+.painel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    border: 1px solid var(--borda);
+    border-radius: 1rem;
+    background: var(--superficie);
+    overflow: hidden;
+}
+
+form, .resultado { padding: clamp(1.15rem, 3vw, 2rem); }
+h2 { margin: 0 0 1.1rem; font-size: 1.65rem; }
+
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; }
+.campo label { display: block; margin-bottom: 0.29rem; font-size: 0.88rem; font-weight: 650; }
+
+.entrada {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 2.65rem;
+    border: 1px solid #a9b5a6;
+    border-radius: 0.4rem;
+    background: #fffef9;
+}
+
+.entrada:focus-within { outline: 2px solid var(--verde); outline-offset: 2px; }
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    border: 0;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+}
+
+input:focus { outline: 0; }
+.unidade { color: var(--texto-suave); padding-right: 0.65rem; white-space: nowrap; font-size: 0.78rem; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.35rem; }
+
+button {
+    min-height: 2.65rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    font: 650 0.87rem/1.25 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+button:disabled { opacity: 0.65; cursor: wait; }
+.primario { background: var(--verde); color: #fffef9; }
+.primario:hover:not(:disabled) { background: var(--verde-escuro); }
+.secundario { background: transparent; color: var(--verde); border-color: #a9b5a6; }
+.secundario:hover:not(:disabled), .texto:hover:not(:disabled) { background: #edece2; }
+.texto { background: transparent; color: var(--verde); }
+
+.resultado {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--borda);
+    background: #e8efe2;
+    color: var(--verde-escuro);
+}
+
+.saida { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.6rem 0; }
+.saida p { margin: 0; }
+#estado { font-family: Georgia, serif; font-size: clamp(1.55rem, 3.5vw, 2.45rem); line-height: 1.06; }
+#mensagem { margin-top: 0.65rem; color: var(--texto-suave); font-size: 0.9rem; line-height: 1.45; }
+[data-tipo="sucesso"] #estado { font-size: clamp(2.65rem, 5vw, 4rem); letter-spacing: -0.045em; }
+[data-tipo="erro"] #estado { color: var(--erro); }
+.classes { margin: 0; padding-top: 0.7rem; border-top: 1px solid #c3d0c0; font-size: 0.82rem; }
+.classes strong { display: block; margin-top: 0.2rem; }
+
+footer { padding: 1rem 0 1.35rem; font-size: 0.82rem; color: var(--texto-suave); }
+footer a { margin-left: 0.35rem; color: var(--verde); text-underline-offset: 0.16em; }
+
+@media (max-width: 680px) {
+    main { width: calc(100% - 2rem); }
+    .painel { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .resultado { border-top: 1px solid var(--borda); border-left: 0; }
+    .saida { padding: 0.45rem 0 1.4rem; }
+}
+
+@media (max-width: 420px) {
+    .campos { grid-template-columns: 1fr; }
+    .quebra { display: none; }
+}
