@@ -5,7 +5,7 @@
 
 Aplicação que estima se um grão de uva-passa pertence à variedade **Besni** ou **Kecimen** a partir de sete medidas extraídas da imagem. O formulário em HTML, CSS e JavaScript envia as medidas ao Flask. O Flask usa um pipeline Scikit-Learn para pré-processar a entrada e estimar a variedade que o navegador exibe.
 
-MVP acadêmico da disciplina Engenharia de Sistemas de Software Inteligentes da PUC-Rio. [Notebook de treinamento](MVP_Raisin.ipynb) · [Vídeo de demonstração (50 s)](demonstracao.mp4) · [Guia técnico](docs/guia-tecnico.md)
+MVP acadêmico da disciplina Engenharia de Sistemas de Software Inteligentes da PUC-Rio. [Notebook de treinamento](MVP_Raisin.ipynb) · [Guia técnico](docs/guia-tecnico.md)
 
 ## Resultados do modelo
 
@@ -78,7 +78,6 @@ O guia descreve como preservar a independência do holdout e validar um novo art
 | [`modelos/modelo.joblib`](modelos/modelo.joblib) | Pipeline embarcado com pré-processamento e classificador |
 | [`tests/`](tests/) | Holdout fixo e testes de desempenho e integração |
 | [`docs/guia-tecnico.md`](docs/guia-tecnico.md) | Arquitetura, contrato da API, atualização e diagnóstico |
-| [`demonstracao.mp4`](demonstracao.mp4) | Predições no navegador e resultado dos testes |
 
 ## Dados e limitações
 
