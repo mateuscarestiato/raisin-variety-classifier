@@ -75,3 +75,55 @@ def test_api_rejeita_medidas_invalidas(cliente, medicoes, atributo, valor):
     resposta = cliente.post("/api/predicao", json=medicoes)
     assert resposta.status_code == 400
     assert "erro" in resposta.get_json()
+
+
+def test_api_exige_todos_os_atributos(cliente, medicoes):
+    medicoes.pop("Area")
+
+    resposta = cliente.post("/api/predicao", json=medicoes)
+
+    assert resposta.status_code == 400
+    assert "erro" in resposta.get_json()
+
+
+def test_api_rejeita_atributos_extras(cliente, medicoes):
+    medicoes["Class"] = "Besni"
+
+    resposta = cliente.post("/api/predicao", json=medicoes)
+
+    assert resposta.status_code == 400
+    assert "erro" in resposta.get_json()
+
+
+@pytest.mark.parametrize(
+    ("corpo", "tipo", "status"),
+    [
+        ("{", "application/json", 400),
+        ("null", "application/json", 400),
+        ("[]", "application/json", 400),
+        ("{}", "text/plain", 415),
+        (" " * 4097, "application/json", 413),
+    ],
+)
+def test_api_rejeita_requisicoes_fora_do_contrato(cliente, corpo, tipo, status):
+    resposta = cliente.post("/api/predicao", data=corpo, content_type=tipo)
+
+    assert resposta.status_code == status
+    assert isinstance(resposta.get_json()["erro"], str)
+
+
+def test_cabecalhos_de_seguranca(cliente, medicoes):
+    respostas = [
+        cliente.get("/"),
+        cliente.post("/api/predicao", json=medicoes),
+        cliente.post("/api/predicao", json={}),
+    ]
+
+    for resposta in respostas:
+        assert resposta.headers["X-Content-Type-Options"] == "nosniff"
+        assert resposta.headers["Referrer-Policy"] == "no-referrer"
+        politica = resposta.headers["Content-Security-Policy"]
+        assert "default-src 'self'" in politica
+        assert "frame-ancestors 'none'" in politica
+        assert "form-action 'self'" in politica
+        assert "base-uri 'none'" in politica

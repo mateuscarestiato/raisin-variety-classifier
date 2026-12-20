@@ -5,7 +5,7 @@
 
 Aplicação que estima se um grão de uva-passa pertence à variedade **Besni** ou **Kecimen** a partir de sete medidas extraídas da imagem. O formulário em HTML, CSS e JavaScript envia as medidas ao Flask. O Flask usa um pipeline Scikit-Learn para pré-processar a entrada e estimar a variedade que o navegador exibe.
 
-MVP acadêmico da disciplina Engenharia de Sistemas de Software Inteligentes da PUC-Rio. [Notebook de treinamento](MVP_Raisin.ipynb) · [Guia técnico](docs/guia-tecnico.md)
+MVP acadêmico da disciplina Qualidade de Software, Segurança e Sistemas Inteligentes da PUC-Rio. [Notebook de treinamento](MVP_Raisin.ipynb) · [Guia técnico](docs/guia-tecnico.md)
 
 ## Resultados do modelo
 
@@ -54,7 +54,7 @@ Com o servidor em execução, selecione **Preencher exemplo** e clique em **Clas
 
 No Colab, selecione **Ambiente de execução → Executar tudo**. O notebook roda de forma independente da aplicação, baixa o CSV público da UCI e exporta o pipeline e o holdout para a pasta `artefatos/`. [Abrir o notebook no Colab](https://colab.research.google.com/github/mateuscarestiato/raisin-variety-classifier/blob/main/MVP_Raisin.ipynb)
 
-Execute o PyTest a partir da raiz do projeto com o ambiente virtual já criado. A suíte carrega o modelo embarcado, mede o desempenho no holdout fixo e verifica as respostas da API. O GitHub Actions roda a suíte em pushes e pull requests.
+Execute o PyTest a partir da raiz do projeto com o ambiente virtual já criado. A suíte carrega o modelo embarcado, mede o desempenho no holdout fixo, verifica as respostas da API, a validação de requisições fora do contrato e os cabeçalhos de segurança. O GitHub Actions roda a suíte em pushes e pull requests.
 
 ```powershell
 # Windows (PowerShell)
